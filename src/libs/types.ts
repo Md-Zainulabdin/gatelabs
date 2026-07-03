@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 // Define literal types for strict logic checking
 export type BinaryValue = 0 | 1;
 export type SpecialState = "NC" | "Toggle" | "Invalid";
@@ -12,7 +14,6 @@ export type LogicState = BinaryValue | SpecialState | number | string;
 export enum LogicValue {
   LOW = 0,
   HIGH = 1,
-  FLOATING = -1,
 }
 
 /**
@@ -34,18 +35,6 @@ export enum GateType {
 }
 
 /**
- * Visual component types available in the editor and diagram helpers.
- */
-export enum ComponentType {
-  GATE = "GATE",
-  IC = "IC",
-  SWITCH = "SWITCH",
-  LED = "LED",
-  VCC = "VCC",
-  GND = "GND",
-}
-
-/**
  * Pin metadata used for IC pinouts and diagram connections.
  */
 export interface Pin {
@@ -57,32 +46,11 @@ export interface Pin {
   y: number;
 }
 
-export interface Component {
-  id: string;
-  type: ComponentType;
-  subType: string;
-  x: number;
-  y: number;
-  inputs: Pin[];
-  outputs: Pin[];
-  state?: CircuitState;
-}
-
-/**
- * Represents a discrete wire connecting component pins.
- */
-export interface Wire {
-  id: string;
-  fromPinId: string;
-  toPinId: string;
-}
-
 export interface ICDefinition {
   id: string;
   name: string;
   description: string;
   pinout: Pin[];
-  diagramUrl?: string;
   datasheetUrl?: string;
 }
 
@@ -116,7 +84,7 @@ export interface CombinationalCircuitDefinition {
   imagePath?: string;
   // Combinational doesn't need prevState
   evaluate: (inputs: Record<string, number>) => CircuitState;
-  blockDiagram: (props: BlockDiagramProps) => React.ReactNode;
+  blockDiagram: (props: BlockDiagramProps) => ReactNode;
 }
 
 export interface SequentialCircuitDefinition {
@@ -132,6 +100,6 @@ export interface SequentialCircuitDefinition {
     prevState: CircuitState,
     isRisingEdge: boolean,
   ) => CircuitState;
-  blockDiagram: (props: BlockDiagramProps) => React.ReactNode;
+  blockDiagram: (props: BlockDiagramProps) => ReactNode;
   imagePath?: string;
 }

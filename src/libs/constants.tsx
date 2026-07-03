@@ -278,7 +278,6 @@ export const ICS: Record<string, ICDefinition> = {
     description: "Contains four independent 2-input NAND gates.",
     pinout: createQuadGatePinout("NAND"),
     datasheetUrl: "https://www.ti.com/lit/ds/symlink/sn7400.pdf",
-    diagramUrl: "/images/nand-gate.jpg",
   },
   "7402": {
     id: "7402",
@@ -399,7 +398,6 @@ export const ICS: Record<string, ICDefinition> = {
       },
     ],
     datasheetUrl: "https://www.ti.com/lit/ds/symlink/sn7402.pdf",
-    diagramUrl: "/images/nor-gate.jpg",
   },
   "7404": {
     id: "7404",
@@ -520,7 +518,6 @@ export const ICS: Record<string, ICDefinition> = {
       },
     ],
     datasheetUrl: "https://www.ti.com/lit/ds/symlink/sn7404.pdf",
-    diagramUrl: "/images/not-gate.jpg",
   },
   "7408": {
     id: "7408",
@@ -528,7 +525,6 @@ export const ICS: Record<string, ICDefinition> = {
     description: "Contains four independent 2-input AND gates.",
     pinout: createQuadGatePinout("AND"),
     datasheetUrl: "https://www.futurlec.com/74/IC7408.shtml",
-    diagramUrl: "/images/and-gate.jpg",
   },
   "7432": {
     id: "7432",
@@ -536,7 +532,6 @@ export const ICS: Record<string, ICDefinition> = {
     description: "Contains four independent 2-input OR gates.",
     pinout: createQuadGatePinout("OR"),
     datasheetUrl: "https://www.ti.com/lit/ds/symlink/sn7432.pdf",
-    diagramUrl: "/images/or-gate.jpg",
   },
   "7486": {
     id: "7486",
@@ -544,7 +539,6 @@ export const ICS: Record<string, ICDefinition> = {
     description: "Contains four independent 2-input XOR gates.",
     pinout: createQuadGatePinout("XOR"),
     datasheetUrl: "https://www.ti.com/lit/ds/symlink/sn74hc86.pdf",
-    diagramUrl: "/images/xor-gate.jpg",
   },
   "74266": {
     id: "74266",
@@ -552,7 +546,6 @@ export const ICS: Record<string, ICDefinition> = {
     description: "Contains four independent 2-input XNOR gates.",
     pinout: createQuadGatePinout("XNOR"),
     datasheetUrl: "https://www.futurlec.com/Datasheet/74ls/74LS266.pdf",
-    diagramUrl: "/images/xnor-gate.jpg",
   },
 };
 
