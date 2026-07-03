@@ -1,10 +1,7 @@
 import { Star, Menu, X } from "lucide-react";
 import { useState, useEffect } from "react";
+import { NAV_TABS } from "@/src/libs/navigation";
 
-/**
- * Application navigation bar.
- * Loads GitHub stars and provides desktop/mobile tab controls.
- */
 const Navbar = ({
   activeTab,
   setActiveTab,
@@ -48,41 +45,31 @@ const Navbar = ({
             <div className="hidden md:flex items-center gap-6">
               <span className="text-zinc-300 font-mono text-xs">/</span>
               <div className="flex space-x-6">
-                <button
-                  onClick={() => handleTab("gates")}
-                  className={`text-[11px] font-semibold tracking-widest uppercase transition-colors ${activeTab === "gates" ? "text-zinc-900" : "text-zinc-500 hover:text-zinc-900"}`}
-                >
-                  Logic Gates
-                </button>
-                <button
-                  onClick={() => handleTab("combinational")}
-                  className={`text-[11px] font-semibold tracking-widest uppercase transition-colors ${activeTab === "combinational" ? "text-zinc-900" : "text-zinc-500 hover:text-zinc-900"}`}
-                >
-                  Combinational
-                </button>
-                <button
-                  onClick={() => handleTab("sequential")}
-                  className={`text-[11px] font-semibold tracking-widest uppercase transition-colors ${activeTab === "sequential" ? "text-zinc-900" : "text-zinc-500 hover:text-zinc-900"}`}
-                >
-                  Sequential
-                </button>
-                <button
-                  onClick={() => handleTab("ics")}
-                  className={`text-[11px] font-semibold tracking-widest uppercase transition-colors ${activeTab === "ics" ? "text-zinc-900" : "text-zinc-500 hover:text-zinc-900"}`}
-                >
-                  IC's
-                </button>
-                <div className="flex items-center gap-1.5">
-                  <button
-                    disabled
-                    className="text-[11px] font-semibold tracking-widest uppercase text-zinc-300 cursor-not-allowed"
-                  >
-                    Playground
-                  </button>
-                  <span className="font-mono text-[8px] font-semibold uppercase tracking-wider text-amber-500 bg-amber-50 border border-amber-200 px-1.5 py-0.5 rounded-sm">
-                    Soon
-                  </span>
-                </div>
+                {NAV_TABS.map((tab) =>
+                  tab.disabled ? (
+                    <div key={tab.id} className="flex items-center gap-1.5">
+                      <button
+                        disabled
+                        className="text-[11px] font-semibold tracking-widest uppercase text-zinc-300 cursor-not-allowed"
+                      >
+                        {tab.label}
+                      </button>
+                      {tab.badge && (
+                        <span className="font-mono text-[8px] font-semibold uppercase tracking-wider text-amber-500 bg-amber-50 border border-amber-200 px-1.5 py-0.5 rounded-sm">
+                          {tab.badge}
+                        </span>
+                      )}
+                    </div>
+                  ) : (
+                    <button
+                      key={tab.id}
+                      onClick={() => handleTab(tab.id)}
+                      className={`text-[11px] font-semibold tracking-widest uppercase transition-colors ${activeTab === tab.id ? "text-zinc-900" : "text-zinc-500 hover:text-zinc-900"}`}
+                    >
+                      {tab.label}
+                    </button>
+                  ),
+                )}
               </div>
             </div>
           </div>
@@ -141,41 +128,31 @@ const Navbar = ({
         }`}
       >
         <div className="px-4 py-4 flex flex-col gap-6">
-          <button
-            onClick={() => handleTab("gates")}
-            className={`text-left text-xs font-semibold tracking-widest uppercase transition-colors ${activeTab === "gates" ? "text-zinc-900" : "text-zinc-500"}`}
-          >
-            Logic Gates
-          </button>
-          <button
-            onClick={() => handleTab("combinational")}
-            className={`text-left text-xs font-semibold tracking-widest uppercase transition-colors ${activeTab === "combinational" ? "text-zinc-900" : "text-zinc-500"}`}
-          >
-            Combinational
-          </button>
-          <button
-            onClick={() => handleTab("sequential")}
-            className={`text-left text-xs font-semibold tracking-widest uppercase transition-colors ${activeTab === "sequential" ? "text-zinc-900" : "text-zinc-500"}`}
-          >
-            Sequential
-          </button>
-          <button
-            onClick={() => handleTab("ics")}
-            className={`text-left text-xs font-semibold tracking-widest uppercase transition-colors ${activeTab === "ics" ? "text-zinc-900" : "text-zinc-500"}`}
-          >
-            IC's
-          </button>
-          <div className="flex items-center gap-1.5">
-            <button
-              disabled
-              className="text-xs font-semibold tracking-widest uppercase text-zinc-300 cursor-not-allowed"
-            >
-              Playground
-            </button>
-            <span className="font-mono text-[9px] font-semibold uppercase tracking-widest text-amber-500 bg-amber-50 border border-amber-200 px-1.5 py-0.5 rounded-sm">
-              Soon
-            </span>
-          </div>
+          {NAV_TABS.map((tab) =>
+            tab.disabled ? (
+              <div key={tab.id} className="flex items-center gap-1.5">
+                <button
+                  disabled
+                  className="text-xs font-semibold tracking-widest uppercase text-zinc-300 cursor-not-allowed"
+                >
+                  {tab.label}
+                </button>
+                {tab.badge && (
+                  <span className="font-mono text-[9px] font-semibold uppercase tracking-widest text-amber-500 bg-amber-50 border border-amber-200 px-1.5 py-0.5 rounded-sm">
+                    {tab.badge}
+                  </span>
+                )}
+              </div>
+            ) : (
+              <button
+                key={tab.id}
+                onClick={() => handleTab(tab.id)}
+                className={`text-left text-xs font-semibold tracking-widest uppercase transition-colors ${activeTab === tab.id ? "text-zinc-900" : "text-zinc-500"}`}
+              >
+                {tab.label}
+              </button>
+            ),
+          )}
         </div>
       </div>
     </nav>

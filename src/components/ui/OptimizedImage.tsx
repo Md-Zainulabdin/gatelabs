@@ -45,7 +45,8 @@ export const OptimizedImage: React.FC<OptimizedImageProps> = ({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
-          className={`flex items-center justify-center animate-pulse ${className}`}
+          className={`flex items-center justify-center bg-zinc-100 animate-pulse rounded-sm ${className}`}
+          style={{ minHeight: 200 }}
         >
           <p className="text-zinc-400 text-sm">Loading image...</p>
         </motion.div>

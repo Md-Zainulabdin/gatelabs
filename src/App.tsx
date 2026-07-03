@@ -2,18 +2,13 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 
 import { Hero } from "@/src/components/ui/Hero";
-import { LogicGatesView } from "@/src/components/views/LogicGates";
-import { ICsView } from "@/src/components/views/ICs";
 import Navbar from "@/src/components/ui/Navbar";
-import { CombinationalView } from "@/src/components/views/Combinational";
-import { SequentialView } from "@/src/components/views/Sequential";
+import { NAV_TABS } from "@/src/libs/navigation";
 
-/**
- * Root application component.
- * Manages the current active tab and renders the matching view.
- */
 export default function App() {
   const [activeTab, setActiveTab] = useState("hero");
+
+  const ActiveComponent = NAV_TABS.find((t) => t.id === activeTab)?.component;
 
   return (
     <div className="min-h-screen flex flex-col bg-white">
@@ -30,10 +25,7 @@ export default function App() {
             className="h-full"
           >
             {activeTab === "hero" && <Hero onExplore={setActiveTab} />}
-            {activeTab === "gates" && <LogicGatesView />}
-            {activeTab === "ics" && <ICsView />}
-            {activeTab === "combinational" && <CombinationalView />}
-            {activeTab === "sequential" && <SequentialView />}
+            {ActiveComponent && <ActiveComponent />}
           </motion.div>
         </AnimatePresence>
       </main>

@@ -48,9 +48,9 @@ export const ICsView = () => {
               href={ic.datasheetUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 px-3 py-1.5 border border-zinc-200 text-xs font-medium hover:bg-zinc-50 transition-colors"
+              className="inline-flex items-center gap-2 px-3 py-1.5 bg-zinc-100 border border-zinc-200 text-sm rounded-md hover:bg-zinc-200 transition-colors"
             >
-              <Download className="w-3 h-3" />
+              <Download className="w-3.5 h-3.5" />
               Datasheet
             </a>
           </div>

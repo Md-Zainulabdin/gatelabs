@@ -12,7 +12,7 @@ interface TruthTableProps<Row> {
  * Generic truth table component.
  * Supports active-row highlighting and custom row rendering.
  */
-export const TruthTable = <Row extends unknown>({
+export const TruthTable = <Row,>({
   headers,
   rows,
   renderRow,

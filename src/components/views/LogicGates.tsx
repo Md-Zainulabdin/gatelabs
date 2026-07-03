@@ -123,8 +123,8 @@ export const LogicGatesView = () => {
               ]}
               rows={gate.truthTable}
               rowKey={(_, index) => index}
-              isActiveRow={(row) => isActiveRow(row.inputs)}
-              renderRow={(row) => (
+              isActiveRow={(row: (typeof gate.truthTable)[number]) => isActiveRow(row.inputs)}
+              renderRow={(row: (typeof gate.truthTable)[number]) => (
                 <>
                   {row.inputs.map((v, j) => (
                     <td key={j} className="font-mono">

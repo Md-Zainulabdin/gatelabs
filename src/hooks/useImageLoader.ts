@@ -39,7 +39,9 @@ export const useImageLoader = (imagePath: string): UseImageLoaderReturn => {
       return;
     }
 
-    // Preload the image
+    setIsLoaded(false);
+    setError(false);
+
     const img = new Image();
 
     const handleLoad = () => {
@@ -49,13 +51,12 @@ export const useImageLoader = (imagePath: string): UseImageLoaderReturn => {
 
     const handleError = () => {
       setError(true);
-      setIsLoaded(true); // Still mark as loaded to show fallback
+      setIsLoaded(true);
     };
 
     img.addEventListener("load", handleLoad);
     img.addEventListener("error", handleError);
 
-    // Start loading immediately
     img.src = optimizedImagePath;
 
     return () => {

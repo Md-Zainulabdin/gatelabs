@@ -32,8 +32,8 @@ export const Hero = ({ onExplore }: { onExplore: (tab: string) => void }) => {
           </h1>
 
           <p className="max-w-xl mx-auto text-zinc-500 text-lg md:text-xl mb-12">
-            Explore logic gates, TTL ICs, and boolean algebra with interactive
-            visual tools.
+            Explore logic gates, combinational &amp; sequential circuits, and TTL
+            ICs with interactive visual tools.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
