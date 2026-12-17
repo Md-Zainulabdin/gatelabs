@@ -1,85 +1,64 @@
 # GateLabs
 
-Interactive digital logic learning app for students exploring logic gates, combinational/sequential circuits, and TTL ICs. Runs entirely in the browser — no installation required.
+An interactive digital logic learning app. Flip inputs, watch signals propagate, and see how each circuit behaves, all in the browser, no installation required.
 
-Built with React 19 + TypeScript + Vite 6. [Live demo](https://gatelabs.vercel.app)
+[Live demo](https://gatelabs.vercel.app)
 
-## Modules
+## What You Can Explore
 
-| Module | Contents |
-|--------|----------|
-| **Logic Gates** | AND, OR, NOT, NAND, NOR, XOR, XNOR — with interactive input toggles, truth tables, circuit diagrams, Boolean expressions, and mnemonics |
-| **Combinational Circuits** | Half/Full Adder, Half/Full Subtractor, MUX, DEMUX, Decoder, Encoder — with block diagrams and Boolean equations |
-| **Sequential Circuits** | SR Latch, D Flip-Flop, JK Flip-Flop, T Flip-Flop — clock-aware simulation and state tables |
-| **TTL ICs** | 7400, 7402, 7404, 7408, 7432, 7486, 74266 — interactive DIP pinout diagrams with datasheet links |
+GateLabs is organized into four circuit areas.
 
-## Tech Stack
+### Logic Gates
 
-- **Framework:** React 19, TypeScript
-- **Build:** Vite 6
-- **Styling:** Tailwind CSS 4
-- **Animations:** Motion (Framer Motion)
-- **Icons:** Lucide React
-- **Fonts:** Inter, JetBrains Mono, Geist
-- **Images:** Cloudinary CDN
+The seven primitive gates, each with an interactive block diagram, truth table, Boolean expression, and logic symbol:
 
-## Getting Started
+- AND, OR, NOT
+- NAND, NOR
+- XOR, XNOR
 
-```bash
-git clone https://github.com/Md-Zainulabdin/gatelabs.git
-cd gatelabs
-npm install
-npm run dev
-```
+### Combinational Circuits
 
-Open `http://localhost:3000` in your browser.
+Circuits whose output depends only on the current inputs:
 
-### Available Scripts
+- **Adders**: Half Adder, Full Adder
+- **Subtractors**: Half Subtractor, Full Subtractor
+- **Multiplexer**: 2-to-1 MUX
+- **Demultiplexer**: 1-to-2 DEMUX
+- **Decoder**: 2-to-4 Decoder
+- **Encoder**: 4-to-2 Encoder
 
-| Script | Description |
-|--------|-------------|
-| `npm run dev` | Start dev server on port 3000 |
-| `npm run build` | Production build to `dist/` |
-| `npm run preview` | Preview production build |
-| `npm run lint` | TypeScript type-check (`tsc --noEmit`) |
+### Sequential Circuits
 
-## Project Structure
+Circuits that remember state across clock cycles:
 
-```
-src/
-├── main.tsx           # App entry point
-├── App.tsx            # Root component with routing
-├── index.css          # Global styles + Tailwind
-├── libs/
-│   ├── types.ts       # Shared TypeScript types
-│   └── constants.tsx  # Gate, IC, circuit definitions
-├── hooks/
-│   ├── useSequential.ts
-│   ├── useCombinational.ts
-│   └── useImageLoader.ts
-└── components/
-    ├── views/         # Page-level views (LogicGates, Combinational, Sequential, ICs)
-    ├── ui/            # Reusable UI (Navbar, Hero, Footer, TruthTable, SidebarSelection, OptimizedImage)
-    ├── svg/           # SVG node components
-    └── diagrams/      # Circuit diagram renderers
-```
+- **SR Latch**: set/reset memory element
+- **D Flip-Flop**: captures input on the clock edge
+- **JK Flip-Flop**: set, reset, hold, and toggle
+- **T Flip-Flop**: toggles on each clock pulse
+
+### TTL ICs
+
+Real 74-series chips with interactive DIP pinouts and datasheet links:
+
+- 7400 (Quad NAND), 7402 (Quad NOR), 7404 (Hex Inverter)
+- 7408 (Quad AND), 7432 (Quad OR), 7486 (Quad XOR), 74266 (Quad XNOR)
+
+## How It Works
+
+Every circuit follows the same learning flow:
+
+1. **Toggle inputs** to change the logic state.
+2. **Watch outputs** update live in the block diagram.
+3. **Read the truth table** (or state table for sequential circuits); the active row is highlighted.
+4. **Study the expression and diagram** to connect the behavior to the Boolean logic behind it.
+
+Sequential circuits advance on the clock's rising edge and include a reset to clear stored state.
+
 
 ## Contributing
 
-Contributions are welcome. Please keep pull requests focused — one feature or fix per PR.
-
-1. Fork the repo
-2. Create a feature branch (`git checkout -b feat/your-feature`)
-3. Commit your changes
-4. Push and open a PR
-
-If you're planning a large feature (like the v2 Playground canvas), open an issue first to discuss.
-
-## Roadmap
-
-- **v1 (current):** Logic gates, combinational circuits, sequential circuits, IC pinouts
-- **v2 (planned):** Drag-and-drop playground canvas, real-time circuit simulation, Boolean equation generation, K-map simplification, export tools
+See [CONTRIBUTION.md](CONTRIBUTION.md) for setup, project structure, and contribution guidelines.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).
