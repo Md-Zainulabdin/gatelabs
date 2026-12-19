@@ -1,107 +1,122 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-inter-tight: "Inter Tight", "Inter Tight Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Inter Tight", "Inter Tight Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter Tight", "Inter Tight Fallback", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-  --font-geist: "Geist", ui-sans-serif, system-ui, sans-serif;
+
+  --color-accent: #475bff;
+  --color-accent-hover: #3648eb;
+  --color-canvas: #faf9f7;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f2f0eb;
+  --color-border-hairline: #e6e4df;
+  --color-ink: #141413;
+  --color-ink-muted: #5c5b57;
+  --color-ink-subtle: #9e9c96;
 }
 
 @layer base {
+  html {
+    font-family: var(--font-inter-tight);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
   body {
-    @apply bg-white text-zinc-900 font-sans antialiased;
+    @apply bg-[#faf9f7] text-[#141413] font-sans antialiased selection:bg-[#475bff]/15 selection:text-[#475bff];
   }
 }
 
-@utility font-geist {
-  font-family: var(--font-geist);
+@utility font-inter-tight {
+  font-family: var(--font-inter-tight);
 }
 
 @layer components {
+  .display {
+    font-family: var(--font-heading);
+    letter-spacing: -0.03em;
+    font-weight: 400;
+    line-height: 1.04;
+  }
+
   .btn-primary {
-    @apply px-4 py-2 bg-zinc-900 text-white text-sm font-medium border border-zinc-900 hover:bg-zinc-800 transition-colors duration-200;
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#475bff] text-white text-sm font-medium rounded-[4px] border border-[#475bff] hover:bg-[#3648eb] transition-colors duration-150 cursor-pointer;
   }
 
   .btn-secondary {
-    @apply px-4 py-2 bg-white text-zinc-900 text-sm font-medium border border-zinc-200 hover:bg-zinc-50 transition-colors duration-200;
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-white text-[#141413] text-sm font-medium rounded-[4px] border border-[#e6e4df] hover:border-[#141413] transition-colors duration-150 cursor-pointer;
   }
 
   .card {
-    @apply bg-white border border-zinc-200 p-6;
+    @apply bg-white border border-[#e6e4df] rounded-[6px] p-6 md:p-10;
   }
 
   .sidebar {
-    @apply lg:sticky lg:top-24 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto space-y-4;
+    @apply lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto space-y-4;
   }
 
   .sidebar-selection {
-    @apply grid grid-cols-1 gap-3;
+    @apply flex flex-col border-t border-[#e6e4df];
   }
 
   .sidebar-selection-item {
-    @apply flex items-center justify-between px-4 py-3 border text-sm font-medium transition-all bg-white text-zinc-600 border-zinc-200 hover:border-zinc-400;
+    @apply flex items-center justify-between px-3.5 py-3 border-b border-[#e6e4df] text-sm font-normal text-[#5c5b57] hover:bg-white hover:text-[#141413] transition-colors duration-150 cursor-pointer text-left;
   }
 
   .sidebar-selection-item-active {
-    @apply bg-zinc-900 text-white border-zinc-900;
+    @apply bg-white text-[#475bff] font-medium;
   }
 
   .section-title {
-    @apply text-sm font-semibold uppercase tracking-wider text-zinc-500;
+    @apply text-xs font-mono uppercase tracking-wider text-[#9e9c96];
   }
 
   .section-heading {
-    @apply text-xs font-bold uppercase tracking-widest text-zinc-400;
+    @apply text-xs font-mono uppercase tracking-wider text-[#9e9c96];
   }
 
   .section-heading-spaced {
-    @apply text-xs font-bold uppercase tracking-widest text-zinc-400 mb-6;
+    @apply text-xs font-mono uppercase tracking-wider text-[#9e9c96] mb-4;
   }
 
   .panel-block {
-    @apply bg-zinc-50 border border-zinc-200 p-6 flex items-center justify-center min-h-65;
+    @apply bg-[#faf9f7] border border-[#e6e4df] rounded-[6px] p-6 md:p-8 flex items-center justify-center min-h-60;
   }
 
   .table-panel {
-    @apply overflow-hidden border border-zinc-200;
-  }
-
-  .table-stripe tr:nth-child(even) {
-    @apply bg-zinc-50;
+    @apply overflow-x-auto border border-[#e6e4df] rounded-[6px] bg-white;
   }
 
   .table-stripe th {
-    @apply text-left px-4 py-2 border-b border-zinc-200 text-xs font-semibold uppercase tracking-wider text-zinc-500;
+    @apply text-left px-4 py-3 bg-[#faf9f7] border-b border-[#e6e4df] text-[11px] font-mono font-medium uppercase tracking-wider text-[#9e9c96];
   }
 
   .table-stripe td {
-    @apply px-4 py-2 border-b border-zinc-100 text-sm;
+    @apply px-4 py-3 border-b border-[#f0eee9] text-sm;
   }
 
-  .nav-item {
-    @apply px-4 py-2 text-sm font-medium text-zinc-500 hover:text-zinc-900 border-b-2 border-transparent hover:border-zinc-900 transition-all duration-200;
-  }
-
-  .nav-item-active {
-    @apply text-zinc-900 border-zinc-900;
+  .table-stripe tbody tr:last-child td {
+    @apply border-b-0;
   }
 }
 
 /* Custom scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  @apply bg-zinc-50;
+  @apply bg-[#faf9f7];
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply bg-zinc-300 border-2 border-zinc-50;
+  @apply bg-[#d4d2cc] rounded-full;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  @apply bg-zinc-400;
+  @apply bg-[#9e9c96];
 }

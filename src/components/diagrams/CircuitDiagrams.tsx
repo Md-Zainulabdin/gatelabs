@@ -6,9 +6,9 @@ import { SvgOutputNode } from "@/src/components/svg/SvgOutputNode";
  * Diagram helpers for rendering interactive circuit visuals.
  */
 const wireColor = (value: LogicState) => {
-  if (value === 1) return "#22c55e";
+  if (value === 1) return "#475bff";
   if (value === "Invalid") return "#ef4444";
-  return "#71717a";
+  return "#c4c1b9";
 };
 
 export const HalfAdderDiagram = ({
@@ -16,7 +16,7 @@ export const HalfAdderDiagram = ({
   outputs,
   toggleInput,
 }: BlockDiagramProps) => (
-  <svg viewBox="0 0 400 240" className="w-full h-full text-zinc-900">
+  <svg viewBox="0 0 400 240" className="w-full h-full text-[#141413]">
     <rect
       x="120"
       y="40"
@@ -95,7 +95,7 @@ export const FullAdderDiagram = ({
   outputs,
   toggleInput,
 }: BlockDiagramProps) => (
-  <svg viewBox="0 0 400 240" className="w-full h-full text-zinc-900">
+  <svg viewBox="0 0 400 240" className="w-full h-full text-[#141413]">
     <rect
       x="120"
       y="40"
@@ -189,7 +189,7 @@ export const HalfSubtractorDiagram = ({
   outputs,
   toggleInput,
 }: BlockDiagramProps) => (
-  <svg viewBox="0 0 400 240" className="w-full h-full text-zinc-900">
+  <svg viewBox="0 0 400 240" className="w-full h-full text-[#141413]">
     <rect
       x="120"
       y="40"
@@ -268,7 +268,7 @@ export const FullSubtractorDiagram = ({
   outputs,
   toggleInput,
 }: BlockDiagramProps) => (
-  <svg viewBox="0 0 400 240" className="w-full h-full text-zinc-900">
+  <svg viewBox="0 0 400 240" className="w-full h-full text-[#141413]">
     <rect
       x="120"
       y="40"
@@ -362,7 +362,7 @@ export const MultiplexerDiagram = ({
   outputs,
   toggleInput,
 }: BlockDiagramProps) => (
-  <svg viewBox="0 0 400 220" className="w-full h-full text-zinc-900">
+  <svg viewBox="0 0 400 220" className="w-full h-full text-[#141413]">
     <path
       d="M155,25 L245,50 L245,155 L155,175 Z"
       fill="none"
@@ -434,7 +434,7 @@ export const DemultiplexerDiagram = ({
   outputs,
   toggleInput,
 }: BlockDiagramProps) => (
-  <svg viewBox="0 0 400 220" className="w-full h-full text-zinc-900">
+  <svg viewBox="0 0 400 220" className="w-full h-full text-[#141413]">
     <path
       d="M155,55 L245,30 L245,165 L155,140 Z"
       fill="none"
@@ -505,7 +505,7 @@ export const DecoderDiagram = ({
   outputs,
   toggleInput,
 }: BlockDiagramProps) => (
-  <svg viewBox="0 0 400 240" className="w-full h-full text-zinc-900">
+  <svg viewBox="0 0 400 240" className="w-full h-full text-[#141413]">
     <rect
       x="140"
       y="30"
@@ -602,7 +602,7 @@ export const EncoderDiagram = ({
   outputs,
   toggleInput,
 }: BlockDiagramProps) => (
-  <svg viewBox="0 0 400 240" className="w-full h-full text-zinc-900">
+  <svg viewBox="0 0 400 240" className="w-full h-full text-[#141413]">
     <rect
       x="140"
       y="30"
@@ -701,7 +701,7 @@ export const SRLatchDiagram = ({
   outputs,
   toggleInput,
 }: BlockDiagramProps) => (
-  <svg viewBox="0 0 400 200" className="w-full h-full text-zinc-900">
+  <svg viewBox="0 0 400 200" className="w-full h-full text-[#141413]">
     <rect
       x="120"
       y="40"
@@ -775,7 +775,7 @@ export const DFlipFlopDiagram = ({
   outputs,
   toggleInput,
 }: BlockDiagramProps) => (
-  <svg viewBox="0 0 400 200" className="w-full h-full text-zinc-900">
+  <svg viewBox="0 0 400 200" className="w-full h-full text-[#141413]">
     <rect
       x="120"
       y="40"
@@ -855,7 +855,7 @@ export const JKFlipFlopDiagram = ({
   outputs,
   toggleInput,
 }: BlockDiagramProps) => (
-  <svg viewBox="0 0 400 200" className="w-full h-full text-zinc-900">
+  <svg viewBox="0 0 400 200" className="w-full h-full text-[#141413]">
     <rect
       x="120"
       y="20"
@@ -950,7 +950,7 @@ export const TFlipFlopDiagram = ({
   outputs,
   toggleInput,
 }: BlockDiagramProps) => (
-  <svg viewBox="0 0 400 200" className="w-full h-full text-zinc-900">
+  <svg viewBox="0 0 400 200" className="w-full h-full text-[#141413]">
     <rect
       x="120"
       y="40"

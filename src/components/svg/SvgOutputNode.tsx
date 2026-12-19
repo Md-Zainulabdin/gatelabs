@@ -17,16 +17,16 @@ interface SvgOutputNodeProps {
 export const SvgOutputNode = memo(
   ({ x, y, value, label }: SvgOutputNodeProps) => {
     const getContainerStyles = () => {
-      if (value === 1) return "bg-emerald-500 border-emerald-500 text-white";
-      if (value === "Invalid") return "bg-red-500 border-red-500 text-white";
-      return "bg-white border-zinc-200 text-zinc-300";
+      if (value === 1) return "bg-[#475bff] border-[#475bff] text-white";
+      if (value === "Invalid") return "bg-[#ef4444] border-[#ef4444] text-white";
+      return "bg-white border-[#d4d2cc] text-[#c4c1b9]";
     };
     return (
       <SvgNodeWrapper x={x} y={y}>
         {/* Interactive Bulb centered at 0,0 */}
         <foreignObject x={-15} y={-15} width="30" height="30">
           <div
-            className={`w-full h-full flex items-center justify-center border-2 rounded-md transition-all duration-200 ${getContainerStyles()}`}
+            className={`w-full h-full flex items-center justify-center border-[1.5px] rounded-[4px] transition-all duration-150 ${getContainerStyles()}`}
             title={value === "Invalid" ? "Invalid State (Race Condition)" : ""}
           >
             {value === "Invalid" ? (
@@ -38,7 +38,7 @@ export const SvgOutputNode = memo(
         </foreignObject>
 
         {/* Label (right) */}
-        <text x={20} y={4} fontSize="12" fontWeight="bold">
+        <text x={22} y={4} fontSize="12" fontWeight="600" fill="currentColor">
           {label}
         </text>
       </SvgNodeWrapper>

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { evaluateGate, GATES } from "@/src/libs/constants";
 import GateBlockDiagram from "@/src/components/diagrams/GateBlockDiagram";
 import { GateType, LogicValue } from "@/src/libs/types";
@@ -10,12 +10,28 @@ import { OptimizedImage } from "@/src/components/ui/OptimizedImage";
  * View for primitive logic gates.
  * Allows selection of a gate and interactive input toggling.
  */
-export const LogicGatesView = () => {
-  const [selectedGate, setSelectedGate] = useState<GateType>(GateType.AND);
-  const [inputs, setInputs] = useState<LogicValue[]>([
-    LogicValue.LOW,
-    LogicValue.LOW,
-  ]);
+export const LogicGatesView = ({ initialId }: { initialId?: string }) => {
+  const resolvedInitial =
+    initialId && initialId in GATES ? (initialId as GateType) : GateType.AND;
+
+  const [selectedGate, setSelectedGate] = useState<GateType>(resolvedInitial);
+  const [inputs, setInputs] = useState<LogicValue[]>(
+    resolvedInitial === GateType.NOT
+      ? [LogicValue.LOW]
+      : [LogicValue.LOW, LogicValue.LOW],
+  );
+
+  useEffect(() => {
+    if (initialId && initialId in GATES) {
+      const gateType = initialId as GateType;
+      setSelectedGate(gateType);
+      setInputs(
+        gateType === GateType.NOT
+          ? [LogicValue.LOW]
+          : [LogicValue.LOW, LogicValue.LOW],
+      );
+    }
+  }, [initialId]);
 
   const gate = GATES[selectedGate];
   const output = evaluateGate(selectedGate, inputs as number[]) as LogicValue;
@@ -40,11 +56,11 @@ export const LogicGatesView = () => {
     JSON.stringify(rowInputs) === JSON.stringify(inputs);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 py-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
+    <div className="max-w-6xl mx-auto px-6 md:px-10 py-10 md:py-14 grid grid-cols-1 lg:grid-cols-12 gap-10">
       {/* SIDEBAR */}
-      <div className="lg:col-span-1">
+      <div className="lg:col-span-3">
         <div className="sidebar">
-          <h2 className="section-title mb-4">Primitive Gates</h2>
+          <h2 className="section-title">Primitive Gates</h2>
           <SidebarSelection
             items={Object.values(GateType).map((type) => ({
               id: type,
@@ -57,30 +73,34 @@ export const LogicGatesView = () => {
       </div>
 
       {/* CONTENT */}
-      <div className="lg:col-span-2">
-        <div className="card p-6 space-y-8">
+      <div className="lg:col-span-9">
+        <div className="card space-y-10">
           {/* Title & Description */}
-
-          <div className="space-y-2">
-            <h1 className="text-3xl font-bold">{gate.name}</h1>
-            <p className="text-zinc-500 font-mono">"{gate.mnemonic}"</p>
-            <p className="text-zinc-500 leading-relaxed">{gate.description}</p>
+          <div className="border-b border-[#141413] pb-6 space-y-2.5">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h1 className="display text-4xl text-balance text-[#141413]">
+                {gate.name}
+              </h1>
+              <span className="font-mono text-xs text-[#475bff] bg-[#475bff]/8 px-2.5 py-1 rounded-[4px]">
+                &ldquo;{gate.mnemonic}&rdquo;
+              </span>
+            </div>
+            <p className="text-[#5c5b57] text-[15px] leading-relaxed max-w-2xl">
+              {gate.description}
+            </p>
           </div>
 
           {/* Expressions */}
-
           <div className="space-y-3">
             <h3 className="section-heading">Logic Expression</h3>
-            <div className="font-mono text-sm bg-zinc-50 border border-zinc-200 px-3 py-2">
+            <div className="font-mono text-sm bg-[#faf9f7] border border-[#e6e4df] rounded-[4px] px-4 py-3 text-[#141413]">
               {gate.expression}
             </div>
           </div>
 
           {/* Logic Symbol */}
-
           <div className="space-y-3">
             <h3 className="section-heading">Logic Symbol</h3>
-
             <div className="panel-block">
               <div className="w-full max-w-md flex items-center justify-center">
                 <OptimizedImage src={gate.imagePath} alt={gate.name} />
@@ -89,9 +109,13 @@ export const LogicGatesView = () => {
           </div>
 
           {/* Block Diagram */}
-
           <div className="space-y-3">
-            <h3 className="section-heading">Block Diagram</h3>
+            <div className="flex items-baseline justify-between gap-2">
+              <h3 className="section-heading">Block Diagram</h3>
+              <span className="font-mono text-[11px] text-[#9e9c96]">
+                Click inputs to toggle
+              </span>
+            </div>
 
             <div className="panel-block">
               <div className="w-full max-w-md flex items-center justify-center">
@@ -113,8 +137,7 @@ export const LogicGatesView = () => {
           </div>
 
           {/* Truth Table */}
-
-          <section>
+          <section className="space-y-3">
             <h3 className="section-heading">Truth Table</h3>
             <TruthTable
               headers={[
@@ -123,7 +146,9 @@ export const LogicGatesView = () => {
               ]}
               rows={gate.truthTable}
               rowKey={(_, index) => index}
-              isActiveRow={(row: (typeof gate.truthTable)[number]) => isActiveRow(row.inputs)}
+              isActiveRow={(row: (typeof gate.truthTable)[number]) =>
+                isActiveRow(row.inputs)
+              }
               renderRow={(row: (typeof gate.truthTable)[number]) => (
                 <>
                   {row.inputs.map((v, j) => (
@@ -131,7 +156,7 @@ export const LogicGatesView = () => {
                       {v}
                     </td>
                   ))}
-                  <td className="font-mono font-bold">{row.output}</td>
+                  <td className="font-mono font-semibold">{row.output}</td>
                 </>
               )}
             />

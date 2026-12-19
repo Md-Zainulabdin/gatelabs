@@ -39,7 +39,9 @@ export const TruthTable = <Row,>({
               <tr
                 key={rowKey?.(row, index) ?? index}
                 className={`transition-colors text-center ${
-                  isActive ? "bg-zinc-900 text-white" : "hover:bg-zinc-50"
+                  isActive
+                    ? "bg-[#475bff] text-white font-medium"
+                    : "hover:bg-[#faf9f7] text-[#141413]"
                 }`}
               >
                 {renderRow(row, index)}

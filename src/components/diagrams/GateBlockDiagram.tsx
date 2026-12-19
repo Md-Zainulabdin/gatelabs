@@ -3,9 +3,9 @@ import { SvgOutputNode } from "@/src/components/svg/SvgOutputNode";
 import { LogicState } from "@/src/libs/types";
 
 const wireColor = (value: LogicState | number | undefined) => {
-  if (value === 1) return "#22c55e";
+  if (value === 1) return "#475bff";
   if (value === "Invalid") return "#ef4444";
-  return "#71717a";
+  return "#c4c1b9";
 };
 
 interface Props {
@@ -36,20 +36,21 @@ export const GateBlockDiagram = ({
   const outputY = 100;
 
   return (
-    <svg viewBox="0 0 400 200" className="w-full h-full text-zinc-900">
+    <svg viewBox="0 0 400 200" className="w-full h-full text-[#141413]">
       {/* Gate Box */}
       <rect
         x="120"
         y="40"
         width="160"
         height="120"
-        fill="none"
+        rx="4"
+        fill="#ffffff"
         stroke="currentColor"
-        strokeWidth="2"
+        strokeWidth="1.75"
       />
 
       {/* Gate Name */}
-      <text x="200" y="105" fontSize="16" textAnchor="middle" fontWeight="bold">
+      <text x="200" y="105" fontSize="14" textAnchor="middle" fontWeight="600" fill="currentColor">
         {name.toUpperCase()}
       </text>
 

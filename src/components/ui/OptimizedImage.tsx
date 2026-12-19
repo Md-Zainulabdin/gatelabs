@@ -32,7 +32,7 @@ export const OptimizedImage: React.FC<OptimizedImageProps> = ({
   if (error) {
     return (
       <div className={`flex items-center justify-center ${className}`}>
-        <p className="text-zinc-500 text-sm">Failed to load image</p>
+        <p className="text-[#5c5b57] text-sm">Failed to load image</p>
       </div>
     );
   }
@@ -45,10 +45,10 @@ export const OptimizedImage: React.FC<OptimizedImageProps> = ({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
-          className={`flex items-center justify-center bg-zinc-100 animate-pulse rounded-sm ${className}`}
+          className={`flex items-center justify-center bg-[#f2f0eb] animate-pulse rounded-[4px] ${className}`}
           style={{ minHeight: 200 }}
         >
-          <p className="text-zinc-400 text-sm">Loading image...</p>
+          <p className="text-[#9e9c96] text-sm">Loading image...</p>
         </motion.div>
       )}
 

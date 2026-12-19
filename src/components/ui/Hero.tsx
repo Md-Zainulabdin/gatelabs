@@ -1,249 +1,352 @@
 import { motion } from "motion/react";
-import { ArrowRight, Heart, ChevronRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Footer from "@/src/components/ui/Footer";
+import {
+  COMBINATIONAL_CIRCUITS,
+  GATES,
+  ICS,
+  SEQUENTIAL_CIRCUITS,
+} from "@/src/libs/constants";
 
-export const Hero = ({ onExplore }: { onExplore: (tab: string) => void }) => {
+interface HeroProps {
+  onExplore: (tab: string, itemId?: string) => void;
+}
+
+interface CurriculumItem {
+  id: string;
+  title: string;
+  subtitle: string;
+  meta: string;
+}
+
+interface CurriculumModule {
+  number: string;
+  title: string;
+  summary: string;
+  tabId: string;
+  items: CurriculumItem[];
+}
+
+export const Hero = ({ onExplore }: HeroProps) => {
+  const gateEntries = Object.values(GATES);
+  const combinationalEntries = Object.values(COMBINATIONAL_CIRCUITS);
+  const sequentialEntries = Object.values(SEQUENTIAL_CIRCUITS);
+  const icEntries = Object.values(ICS);
+
+  const totalItems =
+    gateEntries.length +
+    combinationalEntries.length +
+    sequentialEntries.length +
+    icEntries.length;
+
+  const modules: CurriculumModule[] = [
+    {
+      number: "01",
+      title: "Logic Gates",
+      summary: `${gateEntries.length} Gates · Primitive logic`,
+      tabId: "gates",
+      items: gateEntries.map((gate) => ({
+        id: gate.type,
+        title: gate.name,
+        subtitle: gate.mnemonic,
+        meta: gate.expression,
+      })),
+    },
+    {
+      number: "02",
+      title: "Combinational Circuits",
+      summary: `${combinationalEntries.length} Circuits · Stateless logic`,
+      tabId: "combinational",
+      items: combinationalEntries.map((circuit) => ({
+        id: circuit.id,
+        title: circuit.name,
+        subtitle: circuit.description,
+        meta: `${circuit.inputs.length} in · ${circuit.outputs.length} out`,
+      })),
+    },
+    {
+      number: "03",
+      title: "Sequential Circuits",
+      summary: `${sequentialEntries.length} Circuits · Clocked memory`,
+      tabId: "sequential",
+      items: sequentialEntries.map((circuit) => ({
+        id: circuit.id,
+        title: circuit.name,
+        subtitle: circuit.description,
+        meta: `${circuit.inputs.length} in · ${circuit.outputs.length} out`,
+      })),
+    },
+    {
+      number: "04",
+      title: "TTL 74-Series ICs",
+      summary: `${icEntries.length} ICs · DIP-14 pinouts`,
+      tabId: "ics",
+      items: icEntries.map((ic) => ({
+        id: ic.id,
+        title: ic.name,
+        subtitle: ic.description,
+        meta: "DIP-14",
+      })),
+    },
+  ];
+
+  const scrollToContents = () => {
+    document
+      .getElementById("contents")
+      ?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
   return (
-    <div className="relative w-full flex flex-col items-center justify-center overflow-hidden px-4 md:px-6 bg-white my-10 md:my-5">
-      {/* Hero */}
-      <div className="relative z-10 max-w-5xl mx-auto md:py-16 text-center">
+    <div className="w-full bg-[#faf9f7]">
+      {/* HERO */}
+      <section className="max-w-6xl mx-auto px-6 md:px-10 pt-16 pb-20 md:pt-24 md:pb-28">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.45 }}
+          className="max-w-4xl"
         >
-          {/* Badge */}
-          <div
-            className="mb-6 inline-flex items-center gap-2 px-3 py-1 rounded-full border border-zinc-200 bg-zinc-50"
-            style={{ animationDelay: "100ms" }}
-          >
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="font-mono text-[11px] text-zinc-500 tracking-widest uppercase">
-              for students by student
-            </span>
-          </div>
-
-          <h1 className="font-geist mb-6 text-center text-5xl leading-[1.1] font-semibold tracking-tighter text-balance md:text-6xl lg:text-7xl">
-            Flip the Bit.
+          <h1 className="display text-[2.75rem] text-balance sm:text-[4.25rem] sm:leading-[1.02] text-[#141413]">
+            Flip the bit, see how
             <br />
-            <span className="font-medium tracking-tighter text-zinc-400">
-              Pulse the Logic.
-            </span>
+            digital logic works{" "}
+            <span className="text-[#475bff]">one gate at a time.</span>
           </h1>
 
-          <p className="max-w-xl mx-auto text-zinc-500 text-lg md:text-xl mb-12">
-            Explore logic gates, combinational &amp; sequential circuits, and TTL
-            ICs with interactive visual tools.
+          <p className="mt-6 max-w-xl text-base sm:text-lg md:text-[20px] text-[#5c5b57] font-normal leading-[1.55]">
+            Explore primitive gates, combinational &amp; sequential circuits,
+            and TTL 74-series ICs with interactive diagrams and live truth
+            tables.
           </p>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <div className="mt-10 flex flex-wrap items-center gap-3.5">
             <button
-              onClick={() => onExplore("gates")}
-              className="group flex items-center gap-2 bg-zinc-900 text-white px-8 py-4 font-medium hover:bg-zinc-800 transition-all"
+              onClick={() => onExplore("gates", "AND")}
+              className="btn-primary px-5 py-3 text-sm"
             >
-              Explore Gates
-              <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              Start with &ldquo;AND Gate&rdquo;
+              <ArrowRight className="w-4 h-4" />
             </button>
             <button
-              onClick={() => onExplore("ics")}
-              className="flex items-center gap-2 bg-white text-zinc-900 border border-zinc-200 px-8 py-4 font-medium hover:border-zinc-900 transition-all"
+              onClick={scrollToContents}
+              className="btn-secondary px-5 py-3 text-sm"
             >
-              IC Reference
+              Browse the contents
             </button>
           </div>
         </motion.div>
-      </div>
+      </section>
 
-      {/* STATS */}
-      <motion.section
-        className="w-full border border-zinc-200 bg-zinc-50/30 my-16"
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.2 }}
-        viewport={{ once: true, margin: "-50px" }}
-      >
-        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-zinc-200">
-          {[
-            { value: "19+", label: "Interactive circuits" },
-            { value: "7.", label: "TTL IC references" },
-            { value: "100%", label: "Free & open source" },
-          ].map((s) => (
-            <div key={s.label} className="px-8 py-16 text-center">
-              <div className="text-5xl md:text-6xl font-semibold tracking-tighter text-zinc-900 mb-2 font-geist">
-                {s.value}
+      {/* THREE PANES OVERVIEW */}
+      <section className="max-w-6xl mx-auto px-6 md:px-10 py-16 md:py-24">
+        <h2 className="display text-4xl text-balance text-[#141413] max-w-md mb-10">
+          Every circuit runs three views in real time.
+        </h2>
+
+        <div className="border-t border-[#141413]">
+          <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#e6e4df]">
+            {[
+              {
+                title: "Diagram",
+                step: "1/3",
+                body: "Toggle inputs directly on the interactive block diagram and watch signals propagate through wires immediately.",
+              },
+              {
+                title: "Expression",
+                step: "2/3",
+                body: "Inspect the Boolean expression and hardware schematic symbol behind every gate and combinational circuit.",
+              },
+              {
+                title: "Truth Table",
+                step: "3/3",
+                body: "Every input combination mapped out cleanly, with the matching active state highlighted as you toggle.",
+              },
+            ].map((pane, index) => (
+              <div
+                key={pane.title}
+                className={`py-8 ${
+                  index === 0
+                    ? "md:pr-8"
+                    : index === 1
+                      ? "md:px-8"
+                      : "md:pl-8"
+                }`}
+              >
+                <div className="flex items-baseline justify-between mb-3">
+                  <h3 className="text-xl font-medium tracking-[-0.02em] text-[#141413]">
+                    {pane.title}
+                  </h3>
+                  <span className="font-mono text-xs text-[#9e9c96]">
+                    {pane.step}
+                  </span>
+                </div>
+                <p className="text-[14.5px] text-[#5c5b57] leading-relaxed">
+                  {pane.body}
+                </p>
               </div>
-              <div className="text-sm font-mono text-zinc-500">{s.label}</div>
+            ))}
+          </div>
+        </div>
+
+        {/* Signal legend */}
+        <div className="mt-6 bg-[#f2f0eb] rounded-[4px] px-5 py-3.5 flex flex-wrap items-center gap-x-6 gap-y-2 text-[13px] text-[#5c5b57]">
+          <span className="font-medium text-[#141413]">
+            Every signal is one of:
+          </span>
+          <span className="inline-flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-[#475bff]" />
+            <span className="font-mono text-[11px] uppercase tracking-wider text-[#141413]">
+              HIGH (1)
+            </span>
+            <span>active logic signal</span>
+          </span>
+          <span className="inline-flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-[#141413]" />
+            <span className="font-mono text-[11px] uppercase tracking-wider text-[#141413]">
+              LOW (0)
+            </span>
+            <span>inactive state</span>
+          </span>
+          <span className="inline-flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-[#ef4444]" />
+            <span className="font-mono text-[11px] uppercase tracking-wider text-[#141413]">
+              INVALID
+            </span>
+            <span>race or forbidden state</span>
+          </span>
+        </div>
+      </section>
+
+      {/* CONTENTS / CURRICULUM */}
+      <section
+        id="contents"
+        className="max-w-6xl mx-auto px-6 md:px-10 py-16 md:py-24"
+      >
+        <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-6">
+          <h2 className="display text-4xl text-balance text-[#141413]">
+            Contents
+          </h2>
+          <span className="font-mono text-xs text-[#9e9c96]">
+            {modules.length} Modules · {totalItems} Circuits &amp; ICs · Free
+            &amp; Open Source
+          </span>
+        </div>
+
+        <div className="divide-y divide-[#141413] border-t border-[#141413]">
+          {modules.map((mod) => (
+            <div
+              key={mod.number}
+              className="py-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10"
+            >
+              {/* Module Header */}
+              <div className="lg:col-span-4 flex items-start gap-5">
+                <span className="text-[40px] font-normal tracking-[-0.03em] leading-none text-[#c4c1b9] tabular-nums select-none">
+                  {mod.number}
+                </span>
+                <div>
+                  <button
+                    onClick={() => onExplore(mod.tabId)}
+                    className="text-left text-xl font-medium tracking-[-0.02em] text-[#141413] hover:text-[#475bff] transition-colors cursor-pointer"
+                  >
+                    {mod.title}
+                  </button>
+                  <p className="text-xs text-[#9e9c96] mt-1">{mod.summary}</p>
+                </div>
+              </div>
+
+              {/* Module Items */}
+              <div className="lg:col-span-8 flex flex-col divide-y divide-[#e6e4df]">
+                {mod.items.map((item, idx) => (
+                  <button
+                    key={item.id}
+                    onClick={() => onExplore(mod.tabId, item.id)}
+                    className="group w-full flex items-baseline justify-between gap-4 py-3 px-3 -mx-3 rounded-[4px] hover:bg-white transition-colors text-left cursor-pointer"
+                  >
+                    <div className="flex items-baseline gap-4 min-w-0">
+                      <span className="font-mono text-[11px] text-[#b8b5ad] shrink-0 w-5">
+                        {String(idx + 1).padStart(2, "0")}
+                      </span>
+                      <div className="flex flex-col sm:flex-row sm:items-baseline sm:gap-2.5 min-w-0">
+                        <span className="text-[14.5px] font-normal text-[#141413] group-hover:text-[#475bff] transition-colors shrink-0">
+                          {item.title}
+                        </span>
+                        <span className="text-[13px] text-[#9e9c96] truncate">
+                          {item.subtitle}
+                        </span>
+                      </div>
+                    </div>
+                    <span className="font-mono text-[11px] text-[#9e9c96] shrink-0 hidden sm:inline">
+                      {item.meta}
+                    </span>
+                  </button>
+                ))}
+              </div>
             </div>
           ))}
         </div>
-      </motion.section>
+      </section>
 
-      {/* MODULES */}
-      <motion.section
-        className="w-full max-w-7xl mx-auto py-16"
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.3 }}
-        viewport={{ once: true, margin: "-50px" }}
-      >
-        <div className="flex flex-col gap-6">
+      {/* BLUE CTA BANNER */}
+      <section className="max-w-6xl mx-auto px-6 md:px-10 py-8">
+        <div className="bg-[#475bff] rounded-[4px] px-8 py-10 md:px-12 md:py-12 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div>
-            <span className="inline-flex items-center gap-2 px-3 py-1 tracking-tight rounded-md border border-blue-200 bg-blue-50 text-blue-700 text-[10px] font-semibold font-mono uppercase mb-8">
-              <span className="w-1.5 h-1.5 bg-blue-500 rounded-full animate-pulse" />
-              Explore
-            </span>
-            <h2 className="text-5xl md:text-6xl font-semibold tracking-tighter text-zinc-900 leading-[0.95]">
-              All modules included.
+            <h2 className="display text-4xl text-balance text-white">
+              Built in the open.
             </h2>
+            <p className="text-sm md:text-[15px] text-white/80 mt-2">
+              MIT licensed. 100% open source. Contributions welcome from the
+              community.
+            </p>
           </div>
-
-          <div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {[
-                {
-                  label: "Logic Gates",
-                  description:
-                    "Explore 7 fundamental logic gates (AND, OR, NOT, NAND, NOR, XOR, XNOR) with interactive truth tables and block diagrams.",
-                },
-                {
-                  label: "Combinational Circuits",
-                  description:
-                    "Master arithmetic & logic circuits. Includes selectors, multiplexers, encoders, and mathematical operators like adders.",
-                },
-                {
-                  label: "Sequential Circuits",
-                  description:
-                    "Understand memory elements and state machines. Flip-flops, latches, counters, and shift registers with timing diagrams.",
-                },
-                {
-                  label: "TTL 74-Series ICs",
-                  description:
-                    "Reference guide for popular 74-series integrated circuits with pinouts, datasheets, and practical applications.",
-                },
-              ].map((item, index) => (
-                <motion.div
-                  key={item.label}
-                  className="p-8 border border-zinc-200 hover:border-zinc-900 hover:bg-zinc-50 transition-all"
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: 0.1 * index }}
-                  viewport={{ once: true, margin: "-50px" }}
-                >
-                  <div className="text-sm font-semibold text-zinc-900 font-geist uppercase mb-3">
-                    {item.label}
-                  </div>
-                  <p className="text-sm text-zinc-600 leading-relaxed">
-                    {item.description}
-                  </p>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </motion.section>
-
-      {/* ROADMAP  */}
-      <motion.section
-        className="w-full max-w-7xl mx-auto py-16"
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.4 }}
-        viewport={{ once: true, margin: "-50px" }}
-      >
-        <div className="flex flex-col gap-6">
-          <div>
-            <span className="inline-flex items-center gap-2 px-3 py-1 tracking-tight rounded-md border border-emerald-200 bg-emerald-50 text-emerald-700 text-[10px] font-semibold font-mono uppercase mb-8">
-              <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse" />
-              Shipped
-            </span>
-            <h2 className="text-5xl md:text-6xl font-semibold tracking-tight text-zinc-900 leading-[0.95]">
-              v1 is live.
-            </h2>
-          </div>
-
-          <div>
-            <div className="flex flex-col border border-zinc-200">
-              {[
-                { n: "07", label: "Logic Gates" },
-                { n: "08", label: "Combinational Circuits" },
-                { n: "04", label: "Sequential flip-flops" },
-                { n: "07", label: "TTL 74-Series ICs" },
-              ].map((item, index) => (
-                <motion.div
-                  key={item.label}
-                  className="flex items-center justify-between p-8 border-b border-zinc-200 last:border-b-0 hover:bg-zinc-50 transition-colors"
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.5, delay: 0.1 * index }}
-                  viewport={{ once: true, margin: "-50px" }}
-                >
-                  <span className="text-sm font-semibold text-zinc-400 hover:text-zinc-900 transition-colors font-geist uppercase">
-                    {item.label}
-                  </span>
-                  <span className="text-4xl font-bold font-geist tracking-tighter text-zinc-900">
-                    {item.n}
-                  </span>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </motion.section>
-
-      {/* CTA */}
-      <motion.section
-        className="px-6 py-24 max-w-6xl mx-auto"
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.5 }}
-        viewport={{ once: true, margin: "-50px" }}
-      >
-        <div className="text-center max-w-2xl mx-auto">
-          <motion.div
-            initial={{ scale: 0.8, opacity: 0 }}
-            whileInView={{ scale: 1, opacity: 1 }}
-            transition={{ duration: 0.5 }}
-            viewport={{ once: true, margin: "-50px" }}
-          >
-            <Heart className="w-6 h-6 text-black mx-auto mb-6" />
-          </motion.div>
-          <motion.h2
-            className="text-4xl md:text-5xl font-semibold tracking-[-0.03em] leading-[1.05] mb-4 text-zinc-900"
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            viewport={{ once: true, margin: "-50px" }}
-          >
-            Built in the open.
-          </motion.h2>
-          <motion.p
-            className="text-zinc-600 mb-8 text-base"
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            viewport={{ once: true, margin: "-50px" }}
-          >
-            MIT licensed. 100% open source. Contributions welcome from the
-            community.
-          </motion.p>
-          <motion.a
+          <a
             href="https://github.com/Md-Zainulabdin/gatelabs"
             target="_blank"
             rel="noopener noreferrer"
-            className="bg-zinc-900 text-white px-6 py-3 text-sm font-medium hover:bg-zinc-800 transition-colors inline-flex items-center gap-2 border border-zinc-900"
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-            viewport={{ once: true, margin: "-50px" }}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
+            className="inline-flex items-center gap-2 bg-white text-[#141413] hover:bg-white/95 px-5 py-2.5 rounded-[4px] text-sm font-medium transition-colors shrink-0 self-start md:self-auto"
           >
-            Contribute on GitHub <ArrowRight className="w-4 h-4" />
-          </motion.a>
+            Contribute on GitHub
+            <ArrowRight className="w-4 h-4" />
+          </a>
         </div>
-      </motion.section>
+      </section>
 
-      {/* FOOTER */}
+      {/* QUESTIONS */}
+      <section className="max-w-6xl mx-auto px-6 md:px-10 py-16 md:py-24">
+        <h2 className="display text-4xl text-balance text-[#141413] mb-8">
+          Questions
+        </h2>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-10">
+          {[
+            {
+              q: "Who is GateLabs for?",
+              a: "Students in digital logic design, computer architecture, or electronics who want to test gates, circuits, and TTL pinouts interactively.",
+            },
+            {
+              q: "Do I need hardware or software installed?",
+              a: "No. Every logic gate, combinational circuit, flip-flop, and 74-series IC reference runs directly in your browser.",
+            },
+            {
+              q: "How do sequential circuits simulate state?",
+              a: "Latches and flip-flops preserve previous outputs and advance on rising clock edges, accurately handling NC, Toggle, and Invalid states.",
+            },
+            {
+              q: "Is GateLabs free and open source?",
+              a: "Yes. GateLabs is MIT-licensed, free for all students, and open to community contributions on GitHub.",
+            },
+          ].map((faq) => (
+            <div key={faq.q} className="border-t border-[#e6e4df] pt-5">
+              <h3 className="text-[15px] font-medium text-[#141413] mb-2">
+                {faq.q}
+              </h3>
+              <p className="text-[14px] text-[#5c5b57] leading-relaxed">
+                {faq.a}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
       <Footer />
     </div>
   );

@@ -25,20 +25,35 @@ export const SidebarSelection = ({
 }: SidebarSelectionProps) => {
   return (
     <div className={className ?? "sidebar-selection"}>
-      {items.map((item) => (
-        <button
-          key={item.id}
-          onClick={() => onSelect(item.id)}
-          className={`sidebar-selection-item ${
-            selectedId === item.id ? "sidebar-selection-item-active" : ""
-          }`}
-        >
-          <span>{item.label}</span>
-          <ChevronRight
-            className={`w-4 h-4 ${selectedId === item.id ? "opacity-100" : "opacity-0"}`}
-          />
-        </button>
-      ))}
+      {items.map((item, idx) => {
+        const isActive = selectedId === item.id;
+
+        return (
+          <button
+            key={item.id}
+            onClick={() => onSelect(item.id)}
+            className={`sidebar-selection-item ${
+              isActive ? "sidebar-selection-item-active" : ""
+            }`}
+          >
+            <span className="flex items-baseline gap-3 min-w-0">
+              <span
+                className={`font-mono text-[11px] shrink-0 ${
+                  isActive ? "text-[#475bff]" : "text-[#b8b5ad]"
+                }`}
+              >
+                {String(idx + 1).padStart(2, "0")}
+              </span>
+              <span className="truncate">{item.label}</span>
+            </span>
+            <ChevronRight
+              className={`w-3.5 h-3.5 shrink-0 transition-opacity ${
+                isActive ? "opacity-100 text-[#475bff]" : "opacity-0"
+              }`}
+            />
+          </button>
+        );
+      })}
     </div>
   );
 };

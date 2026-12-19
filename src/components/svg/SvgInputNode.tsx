@@ -17,7 +17,14 @@ export const SvgInputNode = memo(({ x, y, value, label, onToggle }: SvgInputNode
   return (
     <SvgNodeWrapper x={x} y={y}>
       {/* Label (left) */}
-      <text x={-20} y={4} fontSize="12" fontWeight="bold" textAnchor="end">
+      <text
+        x={-22}
+        y={4}
+        fontSize="12"
+        fontWeight="600"
+        textAnchor="end"
+        fill="currentColor"
+      >
         {label}
       </text>
 
@@ -25,12 +32,11 @@ export const SvgInputNode = memo(({ x, y, value, label, onToggle }: SvgInputNode
       <foreignObject x={-15} y={-15} width="30" height="30">
         <button
           onClick={onToggle}
-          className={`w-full h-full rounded-md border-2 text-xs font-mono font-bold
-            ${
-              value === 1
-                ? "bg-zinc-900 text-white border-zinc-900"
-                : "bg-white text-zinc-400 border-zinc-200"
-            }`}
+          className={`w-full h-full rounded-[4px] border-[1.5px] text-xs font-mono font-semibold transition-colors cursor-pointer ${
+            value === 1
+              ? "bg-[#475bff] text-white border-[#475bff]"
+              : "bg-white text-[#9e9c96] border-[#d4d2cc] hover:border-[#141413] hover:text-[#141413]"
+          }`}
         >
           {value}
         </button>

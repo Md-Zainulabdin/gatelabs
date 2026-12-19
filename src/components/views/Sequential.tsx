@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Info } from "lucide-react";
+import { useEffect, useState } from "react";
+import { RotateCcw } from "lucide-react";
 import { SEQUENTIAL_CIRCUITS } from "@/src/libs/constants";
 import { useSequential } from "@/src/hooks/useSequential";
 import { SidebarSelection } from "@/src/components/ui/SidebarSelection";
@@ -10,9 +10,19 @@ import { OptimizedImage } from "@/src/components/ui/OptimizedImage";
  * View for sequential circuits.
  * Handles input toggles, clock logic, and stateful outputs.
  */
-export const SequentialView = () => {
+export const SequentialView = ({ initialId }: { initialId?: string }) => {
+  const resolvedInitial =
+    initialId && initialId in SEQUENTIAL_CIRCUITS ? initialId : "sr-latch";
+
   const [selectedCircuitId, setSelectedCircuitId] =
-    useState<string>("sr-latch");
+    useState<string>(resolvedInitial);
+
+  useEffect(() => {
+    if (initialId && initialId in SEQUENTIAL_CIRCUITS) {
+      setSelectedCircuitId(initialId);
+    }
+  }, [initialId]);
+
   const circuit = SEQUENTIAL_CIRCUITS[selectedCircuitId];
 
   const { inputs, outputs, toggleInput, reset } = useSequential(circuit);
@@ -27,13 +37,11 @@ export const SequentialView = () => {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 py-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
+    <div className="max-w-6xl mx-auto px-6 md:px-10 py-10 md:py-14 grid grid-cols-1 lg:grid-cols-12 gap-10">
       {/* LEFT SIDEBAR */}
-      <div className="lg:col-span-1">
+      <div className="lg:col-span-3">
         <div className="sidebar">
-          <h2 className="section-title mb-4">
-            Sequential Circuits
-          </h2>
+          <h2 className="section-title">Sequential Circuits</h2>
           <SidebarSelection
             items={Object.keys(SEQUENTIAL_CIRCUITS).map((id) => ({
               id,
@@ -46,28 +54,27 @@ export const SequentialView = () => {
       </div>
 
       {/* RIGHT CONTENT */}
-      <div className="lg:col-span-2">
-        <div className="card p-6 space-y-12">
-          <div className="flex items-start justify-between gap-4">
-            
+      <div className="lg:col-span-9">
+        <div className="card space-y-10">
+          <div className="border-b border-[#141413] pb-6 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
             {/* Title & Description */}
-
-            <div>
-              <h1 className="text-3xl font-bold mb-2">{circuit.name}</h1>
-              <p className="text-zinc-500 leading-relaxed max-w-2xl">
+            <div className="space-y-2.5">
+              <h1 className="display text-4xl text-balance text-[#141413]">
+                {circuit.name}
+              </h1>
+              <p className="text-[#5c5b57] text-[15px] leading-relaxed max-w-2xl">
                 {circuit.description}
               </p>
             </div>
 
-            <div className="ml-4">
-              <button
-                onClick={reset}
-                aria-label="Reset circuit inputs and outputs"
-                className="cursor-pointer inline-flex items-center px-3 py-1.5 bg-zinc-100 border border-zinc-200 text-sm rounded-md hover:bg-zinc-200"
-              >
-                Reset
-              </button>
-            </div>
+            <button
+              onClick={reset}
+              aria-label="Reset circuit inputs and outputs"
+              className="btn-secondary px-3.5 py-2 text-xs shrink-0 self-start"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+              Reset
+            </button>
           </div>
 
           {/* Circuit Diagram */}
@@ -84,11 +91,13 @@ export const SequentialView = () => {
           )}
 
           {/* Block Diagram */}
-          <section>
-            <h3 className="section-heading-spaced flex items-center gap-2">
-              <Info className="w-3 h-3" />
-              Block Diagram
-            </h3>
+          <section className="space-y-3">
+            <div className="flex items-baseline justify-between gap-2">
+              <h3 className="section-heading">Block Diagram</h3>
+              <span className="font-mono text-[11px] text-[#9e9c96]">
+                Click inputs or CLK to toggle
+              </span>
+            </div>
             <div className="panel-block">
               <div className="w-full max-w-md">
                 {circuit.blockDiagram({ inputs, outputs, toggleInput })}
@@ -97,11 +106,8 @@ export const SequentialView = () => {
           </section>
 
           {/* Truth Table */}
-          <section>
-            <h3 className="section-heading-spaced flex items-center gap-2">
-              <Info className="w-3 h-3" />
-              Truth Table / State Table
-            </h3>
+          <section className="space-y-3">
+            <h3 className="section-heading">Truth Table / State Table</h3>
             <TruthTable
               headers={[
                 ...circuit.inputs.map((input) => `${input}`),
@@ -117,7 +123,7 @@ export const SequentialView = () => {
                     </td>
                   ))}
                   {circuit.outputs.map((output) => (
-                    <td key={output} className="font-mono font-bold">
+                    <td key={output} className="font-mono font-semibold">
                       {row[output]}
                     </td>
                   ))}
